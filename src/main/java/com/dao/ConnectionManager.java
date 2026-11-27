@@ -11,11 +11,22 @@ public class ConnectionManager {
             "com.mysql.cj.jdbc.Driver";
 
     private static final String URL =
-            "jdbc:mysql://localhost:3306/campusplacement";
+            System.getenv().getOrDefault(
+                    "DB_URL",
+                    "jdbc:mysql://localhost:3306/campusplacement"
+            );
 
-    private static final String USERNAME = "root";
+    private static final String USERNAME =
+            System.getenv().getOrDefault(
+                    "DB_USERNAME",
+                    "root"
+            );
 
-    private static final String PASSWORD = "root";
+    private static final String PASSWORD =
+            System.getenv().getOrDefault(
+                    "DB_PASSWORD",
+                    "root"
+            );
 
     public static Connection getConnection() {
 
